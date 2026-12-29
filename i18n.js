@@ -22,7 +22,7 @@
 
   if (!isEnglish) return;
 
-  document.title = "Paulo Fernando - Developer";
+  document.title = "My story — Paulo Fernando";
 
   const translateAll = (selector, translations) => {
     const elements = document.querySelectorAll(selector);
@@ -38,33 +38,19 @@
   };
 
   translateAll("#mobile-nav option", [
-    "About Me",
     "Education",
     "My Journey",
-    "My Hobbies",
-    "Contact"
+    "My Hobbies"
   ]);
 
   translateAll(".nav-link", [
-    "About Me",
     "Education",
     "My Journey",
-    "My Hobbies",
-    "Contact"
+    "My Hobbies"
   ]);
 
   document.querySelector('label[for="mobile-nav"]').textContent = "Navigation";
   document.getElementById("mobile-nav").setAttribute("aria-label", "Quick navigation");
-  document.querySelector("#sobre img").alt = "Photo of Paulo Fernando";
-
-  translateAll("#sobre h2, #sobre p", [
-    "About Me",
-    `Hi, I'm Paulo. Nice to meet you! I am <span id="current-age">35</span> years old and was born on September 13, Programmer's Day. I am from the state of São Paulo, lived in Ferraz de Vasconcelos, and now live in São Paulo city.`,
-    `I have studied programming since 2008 and worked in software development since 2011, focusing on web applications, .NET, and SQL Server. I completed two MBAs at <a href="https://www.fiap.com.br/" target="_blank" rel="noopener">FIAP</a>: Corporate Solutions and Cloud Computing on the .NET Platform (2017) and Data Engineering (2026).`,
-    `I was a partner at Trindade Tecnologia from 2021 to 2025, contributing to strategic decisions and product development. Following Trindade's sale, I participated in integrations with Agger and Dimensa, working as a developer and technical point of contact for Trindade's legacy systems. I left in October 2026, during the integration with Evertec. I continue studying performance, software architecture, data, and artificial intelligence.`,
-    "My greatest dream is to build a family of my own as my most important goal in life."
-  ]);
-
   translateAll("#estudos h2, #estudos h3, #estudos p, #estudos li", [
     "Education",
     "I have studied technology since 2008 and enjoy following sources that provide real value. Today, many talented people publish articles, videos, and courses.",
@@ -139,11 +125,4 @@
     "I have a small circle of friends, but I enjoy being with them and sharing good moments: going out, watching a movie, having some wine, grabbing something to eat, or simply talking about life and sharing a laugh."
   ]);
 
-  translateAll("#contato h2, #contato h3", [
-    "Contact",
-    "Email addresses",
-    "Instagram",
-    "Facebook",
-    "LinkedIn"
-  ]);
 })();

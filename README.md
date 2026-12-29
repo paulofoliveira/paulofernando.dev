@@ -5,9 +5,9 @@ Site pessoal bilíngue com apresentação, experiências, trajetória, estudos, 
 ## Páginas e idiomas
 
 - Home: `index.htm` em português ou `index.htm?lang=en` em inglês.
-- Conteúdo completo: `trajetoria.htm` em português ou `trajetoria.htm?lang=en` em inglês.
+- Conteúdo completo: `about-me.htm` em português ou `about-me.htm?lang=en` em inglês.
 
-A home usa HTML, CSS e JavaScript, sem dependências ou etapa de build. A página de trajetória preserva o conteúdo original, usa Tailwind CSS e Google Fonts via CDN e suas traduções estão em `i18n.js`.
+As páginas usam HTML, CSS, JavaScript e a fonte IBM Plex Sans via Google Fonts, sem etapa de build. A página de trajetória também usa Tailwind CSS via CDN e suas traduções estão em `i18n.js`.
 
 ## Como rodar localmente
 
