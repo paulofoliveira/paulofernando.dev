@@ -22,7 +22,7 @@
 
   if (!isEnglish) return;
 
-  document.title = "Paulo Fernando - Developer";
+  document.title = "My story — Paulo Fernando";
 
   const translateAll = (selector, translations) => {
     const elements = document.querySelectorAll(selector);
@@ -38,33 +38,19 @@
   };
 
   translateAll("#mobile-nav option", [
-    "About Me",
     "Education",
     "My Journey",
-    "My Hobbies",
-    "Contact"
+    "My Hobbies"
   ]);
 
   translateAll(".nav-link", [
-    "About Me",
     "Education",
     "My Journey",
-    "My Hobbies",
-    "Contact"
+    "My Hobbies"
   ]);
 
   document.querySelector('label[for="mobile-nav"]').textContent = "Navigation";
   document.getElementById("mobile-nav").setAttribute("aria-label", "Quick navigation");
-  document.querySelector("#sobre img").alt = "Photo of Paulo Fernando";
-
-  translateAll("#sobre h2, #sobre p", [
-    "About Me",
-    `Hi, I'm Paulo. Nice to meet you! I am <span id="current-age">35</span> years old and was born on September 13, Programmer's Day. I am from the state of São Paulo, lived in Ferraz de Vasconcelos, and now live in São Paulo city.`,
-    `I have studied programming since 2008 and worked in software development since 2011, focusing on web applications, .NET, and SQL Server. I completed two MBAs at <a href="https://www.fiap.com.br/" target="_blank" rel="noopener">FIAP</a>: Corporate Solutions and Cloud Computing on the .NET Platform (2017) and Data Engineering (2026).`,
-    `I was a partner at Trindade Tecnologia from 2021 to 2025, contributing to strategic decisions and product development. Following Trindade's sale, I participated in integrations with Agger and Dimensa, working as a developer and technical point of contact for Trindade's legacy systems. I left in October 2026, during the integration with Evertec. I continue studying performance, software architecture, data, and artificial intelligence.`,
-    "My greatest dream is to build a family of my own as my most important goal in life."
-  ]);
-
   translateAll("#estudos h2, #estudos h3, #estudos p, #estudos li", [
     "Education",
     "I have studied technology since 2008 and enjoy following sources that provide real value. Today, many talented people publish articles, videos, and courses.",
@@ -104,7 +90,7 @@
     "December 2013",
     `I earned my bachelor's degree in Information Systems from <a href="https://uniesp.edu.br/sites/unisuzano/" target="_blank" rel="noopener">UNISUZ</a>, in Suzano, a city where I have always enjoyed spending time. It took four years of dedication because I had a scholarship and needed to maintain good grades. I also made great friends at university whom I remain close to today.`,
     "January 2014",
-    `I became a Systems Analyst and progressed from Junior to Senior between 2014 and 2024, moving from <a href="https://unisaudemaster.com.br" target="_blank" rel="noopener">Unisaúde</a> to <a href="https://trindadetecnologia.com.br/" target="_blank" rel="noopener">Trindade Tecnologia</a> in 2017. During this period, I worked on the company's main projects and on infrastructure migrations—from UOL Diveo through AWS and CL9 to Google Cloud, the platform where I gained most of my cloud computing experience. Over the years, I developed expertise in both software development and infrastructure.`,
+    `I became a Systems Analyst and progressed from Junior to Senior between 2014 and 2024, moving from <a href="https://unisaudemaster.com.br" target="_blank" rel="noopener">Unisaúde</a> to Trindade Tecnologia in 2017. During this period, I worked on the company's main projects and on infrastructure migrations—from UOL Diveo through AWS and CL9 to Google Cloud, the platform where I gained most of my cloud computing experience. Over the years, I developed expertise in both software development and infrastructure.`,
     "July 2017",
     "I completed the MBA in Corporate Solutions and Cloud Computing on the .NET Platform (the program's name at the time) at FIAP, where I had the opportunity to advance my software development career using Microsoft's cloud ecosystem, Microsoft Azure.",
     "February 2021",
@@ -139,11 +125,4 @@
     "I have a small circle of friends, but I enjoy being with them and sharing good moments: going out, watching a movie, having some wine, grabbing something to eat, or simply talking about life and sharing a laugh."
   ]);
 
-  translateAll("#contato h2, #contato h3", [
-    "Contact",
-    "Email addresses",
-    "Instagram",
-    "Facebook",
-    "LinkedIn"
-  ]);
 })();

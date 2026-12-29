@@ -1,543 +1,372 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paulo Fernando - Dev</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Paulo Fernando — desenvolvedor de software com experiência em aplicações web, .NET e dados.">
+  <title>Paulo Fernando — Desenvolvedor de software</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      color-scheme: light;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #20211f;
+      background: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: 'Inter', sans-serif;
-      scroll-behavior: smooth;
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    a {
+      color: inherit;
+      text-decoration-color: #b8bcb5;
+      text-underline-offset: 4px;
+      transition: text-decoration-color .2s;
     }
 
-    .fade-in-active {
-      opacity: 1;
-      transform: translateY(0);
+    a:hover {
+      text-decoration-color: #20211f;
     }
 
-    .nav-link.active {
+    a:focus-visible {
+      outline: 2px solid #536d58;
+      outline-offset: 4px;
+    }
+
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 66px 28px 80px;
+    }
+
+    .top {
+      display: flex;
+      justify-content: flex-end;
+      align-items: baseline;
+      gap: 20px;
+      margin-bottom: 52px;
+    }
+
+    .language {
+      color: #777d75;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 118px;
+      gap: 42px;
+      align-items: start;
+    }
+
+    h1 {
+      margin: 0 0 25px;
+      font-size: clamp(32px, 6vw, 43px);
+      letter-spacing: -.055em;
+      line-height: 1.1;
+      font-weight: 650;
+    }
+
+    .portrait {
+      width: 118px;
+      height: 118px;
+      object-fit: cover;
+      border-radius: 7px;
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: #555a54;
+    }
+
+    .lead {
+      color: #20211f;
+      font-size: 19px;
+      line-height: 1.5;
+      letter-spacing: -.02em;
+    }
+
+    .text-link {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    section {
+      margin-top: 83px;
+    }
+
+    .section-title {
+      display: flex;
+      gap: 20px;
+      align-items: baseline;
+      margin: 0 0 27px;
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -.01em;
+    }
+
+    .number, .meta { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .number {
+      color: #999f97;
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .work {
+      border-top: 1px solid #e9ebe7;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 28px;
+      padding: 24px 0;
+      border-bottom: 1px solid #e9ebe7;
+    }
+
+    .item h3 {
+      margin: 0 0 3px;
+      font-size: 15px;
+      line-height: 1.5;
+      font-weight: 650;
+    }
+
+    .item h3 a {
+      text-decoration: none;
+    }
+
+    .item h3 a:hover {
       text-decoration: underline;
     }
 
-    #console-message.is-typing::after {
-      content: "▋";
-      margin-left: 2px;
-      animation: blink-cursor 0.8s step-end infinite;
+    .meta {
+      display: block;
+      color: #8a9088;
+      font-size: 12px;
+      line-height: 1.5;
     }
 
-    @keyframes blink-cursor {
-      50% {
-        opacity: 0;
+    .item p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .more {
+      margin-top: 23px;
+    }
+
+    .personal,
+    .contact {
+      max-width: 560px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 22px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 100px;
+      padding-top: 22px;
+      border-top: 1px solid #e9ebe7;
+      color: #999f97;
+      font-size: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        padding: 34px 22px 56px;
+      }
+
+      .top {
+        margin-bottom: 45px;
+      }
+
+      .intro {
+        grid-template-columns: minmax(0, 1fr) 78px;
+        gap: 20px;
+      }
+
+      .portrait {
+        width: 78px;
+        height: 78px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      .intro-copy {
+        grid-column: 1 / -1;
+      }
+
+      section {
+        margin-top: 65px;
+      }
+
+      .item {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        padding: 21px 0;
+      }
+
+      footer {
+        margin-top: 75px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #console-message.is-typing::after {
-        animation: none;
+      a {
+        transition: none;
       }
     }
   </style>
 </head>
 
-<body class="bg-white text-gray-800">
-  <header class="bg-gray-900 text-white py-6 sticky top-0 z-50">
-    <div class="container mx-auto px-4 flex flex-col md:flex-row md:justify-between md:items-center gap-4">
-      <div>
-        <h1 class="text-3xl font-bold">Paulo Fernando</h1>
-        <p class="text-green-400 font-mono text-sm">
-          Console.WriteLine(<br />"<span id="console-message">Debugging life since day 256.</span>");
-        </p>
-      </div>
-
-      <div class="w-full md:w-auto flex items-center gap-3 md:gap-6">
-        <!-- Menu -->
-        <nav class="flex-1 md:flex-none md:w-auto">
-          <!-- Combo no mobile -->
-          <label for="mobile-nav" class="sr-only">Navegação</label>
-          <select id="mobile-nav"
-            class="block md:hidden w-full bg-gray-800 text-white border border-gray-700 rounded-md px-3 py-2"
-            aria-label="Navegação rápida">
-            <option value="#sobre">Sobre Mim</option>
-            <option value="#estudos">Estudos</option>
-            <option value="#trajetoria">Minha Trajetória</option>
-            <option value="#hobbies">Meus Hobbies</option>
-            <option value="#contato">Contato</option>
-          </select>
-
-          <!-- Lista no desktop -->
-          <ul class="hidden md:flex md:space-x-6 text-sm font-semibold">
-            <li><a href="#sobre" class="nav-link hover:underline">Sobre Mim</a></li>
-            <li><a href="#estudos" class="nav-link hover:underline">Estudos</a></li>
-            <li><a href="#trajetoria" class="nav-link hover:underline">Minha Trajetória</a></li>
-            <li><a href="#hobbies" class="nav-link hover:underline">Meus Hobbies</a></li>
-            <li><a href="#contato" class="nav-link hover:underline">Contato</a></li>
-          </ul>
-        </nav>
-        <a id="language-toggle" href="?lang=en" hreflang="en"
-          class="self-start md:self-auto inline-flex items-center justify-center rounded-md border border-gray-600 px-3 py-2 text-sm font-semibold hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-green-400"
-          aria-label="Exibir esta página em inglês">EN</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Seção Sobre -->
-  <section id="sobre" class="fade-in scroll-mt-24 container mx-auto px-4 py-12">
-    <div class="flex flex-col md:flex-row gap-8 items-start">
-      <div class="md:w-1/3">
-        <img src="img/perfil.jpg" alt="Foto de Paulo Fernando" class="rounded-xl shadow-md" />
-      </div>
-      <div class="md:w-2/3">
-        <h2 class="text-2xl font-semibold mb-4">Sobre Mim</h2>
-        <p class="mb-4">
-          Oi, eu sou o Paulo. Muito prazer! Tenho <span id="current-age">35</span> anos e nasci em 13 de setembro,
-          Dia do Programador. Sou paulista, morei em Ferraz de Vasconcelos e hoje moro em São Paulo.
-        </p>
-        <p class="mb-4">
-          Estudo programação desde 2008 e trabalho com desenvolvimento desde 2011, com foco em aplicações web,
-          .NET e SQL Server. Concluí dois MBAs na
-          <a href="https://www.fiap.com.br/" target="_blank" rel="noopener">FIAP</a>: Soluções Corporativas e Cloud
-          Computing na Plataforma .NET (2017) e Engenharia de Dados (2026).
-        </p>
-        <p class="mb-4">
-          Fui sócio da Trindade Tecnologia entre 2021 e 2025, participando de decisões estratégicas e da evolução
-          dos produtos. Desde a venda da Trindade, participei de integrações com a Agger e a Dimensa, atuando
-          como desenvolvedor e referência técnica dos sistemas legados da Trindade. Saí em outubro de 2026,
-          durante a integração com a Evertec.
-          Sigo estudando performance, arquitetura de software, dados e inteligência artificial.
-        </p>
-        <p class="mb-4">Meu maior sonho é formar minha família como meu maior projeto de vida.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Seção Estudos -->
-  <section id="estudos" class="fade-in scroll-mt-24 bg-gray-100 py-12">
-    <div class="container mx-auto px-4">
-      <div class="space-y-6">
-        <div>
-          <h2 class="text-2xl font-semibold">Estudos</h2>
-          <p class="my-2">
-            Eu estudo tecnologia desde 2008 e gosto de acompanhar fontes que entregam valor. Hoje há muita gente boa
-            publicando artigos, vídeos e cursos.
-          </p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Onde comecei</h3>
-          <p class="my-2">
-            A revista .NET Magazine fizeram parte do meu início. A assinatura da revista, inclusive, ajudou a conquistar
-            meu primeiro emprego.
-          </p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Pluralsight</h3>
-          <p class="my-2">
-            Portal internacional pago, mas com curadoria forte (muitos MVPs e referências da comunidade). Consumo
-            bastante conteúdo de .NET e Microsoft, mas também procuro conhecer outras stacks e áreas. Mais
-            recentemente, graças ao MBA em Engenharia de Dados, concluído em 2026, passei a explorar temas como Python,
-            arquitetura distribuída de dados, MongoDB, Apache Spark e Databricks, adquirindo uma boa base para continuar
-            estudando esses assuntos.
-          </p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Referências</h3>
-          <ul class="my-2">
-            <li>Scott Allen — <a href="https://odetocode.com" target="_blank" rel="noopener">odetocode.com</a> (ASP.NET)
-            </li>
-            <li>Paul Randal — <a href="https://www.sqlskills.com/" target="_blank" rel="noopener">sqlskills.com</a> (SQL
-              Server)</li>
-            <li>Pinal Dave — <a href="https://blog.sqlauthority.com/" target="_blank"
-                rel="noopener">sqlauthority.com</a>
-              (SQL
-              Server)</li>
-            <li>Brent Ozar — <a href="https://www.brentozar.com/" target="_blank" rel="noopener">brentozar.com</a> (SQL
-              Server)</li>
-            <li>Julie Lerman — <a href="https://thedatafarm.com/" target="_blank" rel="noopener">thedatafarm.com</a> (EF
-              &amp;
-              dados)</li>
-          </ul>
-          <p class="my-2">
-            E ainda: Vladimir Khorikov, Jimmy Bogard, Steven Smith, Steve Gordon, Filip Ekberg, Deborah
-            Kurata, Shawn Wildermuth entre outros.
-          </p>
-          <p class="my-2">
-            Sobre referências brasileiras: Giovani Bassi, Elemar Jr, Diego Nogare, que tive o prazer de ter como
-            professor na FIAP, e Fabiano Amorim.
-            No início da carreira, acompanhei bastante o Alexandre Tarifa, que trabalhava do portal Minha Vida. Muitos
-            desses caras são excelentes em ASP.NET, IIS, desenvolvimento de software e SQL Server.
-          </p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Livros e referências complementares</h3>
-          <p class="my-2">
-            Sou da turma dos livros Step by Step da Microsoft. Tenho o de desenvolvimento em C# e ASP.NET até hoje.
-            Também fiz cursos de SQL Server Internals da Power Tuning. Gosto do Tech Leads Club, LinkedIn Learning e
-            PacktPub.
-          </p>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="language" href="?lang=en" hreflang="en" aria-label="Exibir esta página em inglês">EN</a>
+    </header>
+    <main>
+      <div class="intro" id="sobre">
+        <h1>Paulo Fernando</h1>
+        <img class="portrait" src="img/perfil.jpg" alt="Foto de Paulo Fernando" width="118" height="118">
+        <div class="intro-copy" style="grid-column: 1 / -1;">
+          <p class="lead" data-en="I’m a software developer with experience in web applications, .NET, and databases.">
+            Sou desenvolvedor de software com experiência em aplicações web, .NET e bancos de dados.</p>
+          <p
+            data-en="I’ve worked in software development since 2011. Along the way, I’ve helped evolve products, modernize systems, and make strategic decisions as a partner at Trindade Tecnologia.">
+            Trabalho com desenvolvimento desde 2011. Ao longo dessa jornada, participei da evolução de produtos, da
+            modernização de sistemas e de decisões estratégicas como sócio da Trindade Tecnologia.</p>
+          <p
+            data-en="I enjoy understanding how things work and continuing to learn. Today, I’m deepening my knowledge of software architecture, performance, data engineering, and artificial intelligence.">
+            Gosto de entender como as coisas funcionam e de continuar aprendendo. Hoje, aprofundo meus estudos em
+            arquitetura de software, performance, engenharia de dados e inteligência artificial.</p>
+          <a class="text-link journey-link" href="about-me.htm#trajetoria" data-en="Explore my journey →">Conheça
+            minha trajetória →</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Seção Trajetória -->
-  <section id="trajetoria" class="fade-in scroll-mt-24 py-12">
-    <div class="container mx-auto px-4">
-      <h2 class="text-2xl font-semibold mb-6">Minha Trajetória</h2>
-      <div class="space-y-6">
-        <div>
-          <h3 class="text-xl font-bold">Dezembro de 2005</h3>
-          <p class="my-2">Concluí o curso de Iniciação à Informática no SENAI Suzano, por meio do <a
-              href="https://www.reinodagarotada.org.br/" target="_blank" rel="noopener">Reino da Garotada de Poá</a>.
-            Foi meu primeiro contato com o mundo da computação, em um curso de 100 horas, quando,
-            ainda sem muito entendimento do que poderia ser esse universo, tive contato com as principais
-            ferramentas
-            de produtividade conhecidas na época. A maior alegria era fazer uma apresentação no PowerPoint e adicionar
-            animações.</p>
+      <section id="experiencias" aria-labelledby="work-title">
+        <h2 class="section-title" id="work-title"><span class="number">01</span><span
+            data-en="Selected experience">Experiências selecionadas</span></h2>
+        <div class="work">
+          <article class="item">
+            <div>
+              <h3>SisWeb</h3><span class="meta" data-en="Product modernization">Modernização de produto</span>
+            </div>
+            <p
+              data-en="I led the modernization of SisWeb, focusing on performance, process automation, security, and application distribution.">
+              Liderei a revitalização do SisWeb, com foco em performance, automação de processos, segurança e
+              distribuição da aplicação.</p>
+          </article>
+          <article class="item">
+            <div>
+              <h3>Trindade Tecnologia</h3><span class="meta"
+                data-en="Development and partnership · 2017–2025">Desenvolvimento e sociedade · 2017–2025</span>
+            </div>
+            <p
+              data-en="I worked on the company’s main projects and, from 2021, also took part in strategic decisions as a partner. The experience broadened my perspective on technology, products, and business.">
+              Atuei nos principais projetos da empresa e, a partir de 2021, também participei das decisões estratégicas
+              como sócio. Foi uma experiência que ampliou minha visão sobre tecnologia, produto e negócios.</p>
+          </article>
+          <article class="item">
+            <div>
+              <h3>Agger e Dimensa</h3><span class="meta"
+                data-en="Integration and systems evolution · 2025–2026">Integração e evolução de sistemas ·
+                2025–2026</span>
+            </div>
+            <p
+              data-en="After Trindade was acquired, I took part in the integration with Agger and Dimensa, supporting and evolving Trindade’s legacy systems.">
+              Após a venda da Trindade, participei da integração com a Agger e a Dimensa, apoiando a sustentação e a
+              evolução dos sistemas legados da Trindade.</p>
+          </article>
+          <article class="item">
+            <div>
+              <h3><a href="https://www.fiap.com.br/" data-en="Data Engineering · FIAP ↗">Engenharia de Dados · FIAP
+                  ↗</a></h3><span class="meta" data-en="Education · 2026">Formação · 2026</span>
+            </div>
+            <p
+              data-en="I completed an MBA in Data Engineering, studying data architecture, pipelines, analytics, and artificial intelligence.">
+              Concluí o MBA em Engenharia de Dados, no qual estudei arquitetura de dados, pipelines, soluções analíticas
+              e inteligência artificial.</p>
+          </article>
+          <article class="item">
+            <div>
+              <h3 data-en="Projects and infrastructure">Projetos e infraestrutura</h3><span class="meta"
+                data-en="Web development and cloud">Desenvolvimento web e cloud</span>
+            </div>
+            <p
+              data-en="I’ve contributed to projects using .NET, APIs, and Blazor, as well as cloud migrations and SQL Server and MySQL database administration.">
+              Participei de projetos com .NET, APIs e Blazor, além de migrações entre ambientes de nuvem e atividades de
+              administração de bancos SQL Server e MySQL.</p>
+          </article>
         </div>
-        <div>
-          <h3 class="text-xl font-bold">Dezembro de 2006</h3>
-          <p class="my-2">Concluí o curso de Instalações Elétricas Residenciais no SENAI Suzano, também no Reino, em um
-            curso com 400
-            horas, no qual tive meu primeiro contato com o mundo da eletricidade e, até hoje, mantenho
-            a prática aprendida. Ao longo dos anos, fiz algumas instalações, onde pude refazer tudo do zero.</p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Dezembro de 2008</h3>
-          <p class="my-2">Concluí o curso de Marcenaria de Móveis no SENAI Suzano. Aprendi desenho técnico e construção
-            de móveis,
-            como estantes e armários. Foram 800 horas de muito aprendizado.</p>
-          <p class="mt-2">Também nesse período, concluí um curso profissionalizante de manutenção de computadores, que
-            me
-            permitiu começar a ganhar algum dinheiro com a manutenção dos equipamentos de amigos e vizinhos.
-          </p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Dezembro de 2009</h3>
-          <p class="my-2">Concluí o Ensino Médio na Escola Estadual Jardim São Paulo II, onde também atuei como monitor
-            da
-            secretaria no último ano. No mesmo ano, concluí o Curso Técnico em Informática na ETEC Ferraz de
-            Vasconcelos, onde tive uma disciplina de lógica de programação. Alguns colegas de sala e um amigo
-            diziam que eu tinha facilidade com isso e, de certa forma, acreditei nisso!
-            Aprendi durante o curso a programar em VB6, Delphi 7, SQL Server e VB.NET.</p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Abril de 2010</h3>
-          <p class="my-2">Meu primeiro emprego CLT foi como Instrutor de Informática na escola Liceu Brasil, em
-            Itaquaquecetuba, São
-            Paulo, onde realizava manutenção nos computadores e lecionava para crianças e adolescentes. Embora tenha
-            ficado apenas 7 meses na escola, fui o responsável por montar o laboratório de
-            computadores da unidade de Poá.</p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Junho de 2011</h3>
-          <p class="my-2">Na profissão, iniciei como estagiário de TI na <a href="https://unisaudemaster.com.br/"
-              target="_blank" rel="noopener">Unisaúde</a>, uma corretora especializada em planos de saúde, por meio do
-            <a href="https://portal.ciee.org.br/" target="_blank" rel="noopener">CIEE</a> (Centro de Integração
-            Empresa-Escola).
-            Abri mão de um emprego CLT que consegui na mesma época do estágio, mas acreditava
-            que conseguiria me destacar e evoluir na área, então decidi seguir minhas convicções mesmo em um
-            cenário adverso.
-            Otimizei meu tempo no estágio realizando a manutenção dos computadores, que
-            era minha principal responsabilidade, e procurei aprender a programar no restante do tempo. Estudei até ter
-            a primeira oportunidade de construir um site para vendas de planos de saúde com ASP.NET
-            Web Forms.
-          </p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Fevereiro de 2013</h3>
-          <p class="my-2">Fui efetivado como Programador .NET Júnior na Unisaúde e participei do desenvolvimento do
-            Painel do
-            Corretor
-            com ASP.NET MVC 2. Aprendi muito com o <a href="https://www.linkedin.com/in/oliveiracdz/" target="_blank"
-              rel="noopener">Daniel Oliveira</a>, que foi meu mentor e me ensinou muito. Com certeza, cheguei até aqui
-            pelo que aprendi com ele.</p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Dezembro de 2013</h3>
-          <p class="my-2">Concluí a graduação em Sistemas de Informação pela <a
-              href="https://uniesp.edu.br/sites/unisuzano/" target="_blank" rel="noopener">UNISUZ</a>, em Suzano, cidade
-            em que sempre gostei de estar. Foram
-            quatro anos de muita dedicação, pois era bolsista e precisava manter boas notas. Fiz algumas
-            boas amizades na graduação também, que mantenho até hoje.</p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Janeiro de 2014</h3>
-          <p class="my-2">Tornei-me Analista de Sistemas e evoluí de Júnior a Sênior entre 2014 e 2024, tendo migrado de
-            empresa da
-            <a href="https://unisaudemaster.com.br" target="_blank" rel="noopener">Unisaúde</a> para a <a
-              href="https://trindadetecnologia.com.br/" target="_blank" rel="noopener">Trindade
-              Tecnologia</a> em 2017.
-            Atuei nos principais projetos da empresa nesse período e em migrações de ambientes desde a UOL Diveo,
-            passando
-            pela nuvem da AWS até a CL9 e o Google Cloud onde mais atuei quando falamos de Cloud Computing. Ao longo dos
-            anos, ganhei experiência tanto em desenvolvimento quanto
-            em
-            infraestrutura.
-          </p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Julho de 2017</h3>
-          <p class="my-2">Concluí o MBA em Soluções Corporativas e Cloud Computing na Plataforma .NET (era assim que o
-            curso se
-            chamava)
-            na FIAP, onde tive a oportunidade de evoluir na carreira de desenvolvimento de software com o ecossistema da
-            Microsoft para nuvem (Microsoft Azure).</p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Fevereiro de 2021</h3>
-          <p class="my-2">
-            Em fevereiro de 2021, passei a integrar o quadro societário da Trindade como forma de reconhecimento pela
-            dedicação, comprometimento e resultados entregues ao longo da minha trajetória iniciada em 2011.
-
-            Essa etapa ampliou minha visão além da tecnologia, proporcionando aprendizado prático sobre a dinâmica de
-            uma empresa: tomada de decisão, riscos, desafios operacionais, responsabilidades estratégicas e o impacto
-            real das escolhas no negócio e nas pessoas.
-
-            Foi um período de intenso crescimento profissional e pessoal, melhorando minha visão sobre
-            produto, gestão e sustentabilidade de longo prazo.
-          </p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Fevereiro de 2024</h3>
-          <p class="my-2">Assumi a liderança na revitalização do SisWeb, com foco em performance, automação de
-            processos, segurança e
-            distribuição da aplicação.</p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Fevereiro de 2025</h3>
-          <p class="my-2">
-            Em fevereiro de 2025, a <a
-              href="https://exame.com/negocios/casa-do-corretor-de-seguros-agger-faz-segunda-aquisicao-em-um-ano/"
-              target="_blank" rel="noopener">Trindade teve seu ciclo concluído com a venda para a Agger S.A.</a>,
-            marcando o
-            encerramento de uma trajetória e o início de uma nova fase ao integrar uma organização
-            maior, com princípios fortemente alinhados aos da Trindade.
-
-            Neste novo contexto, mantive minha atuação como liderança ténica, apoiando a Agger na sustentação
-            do legado em um movimento que, mais adiante, se estende à Dimensa Tecnologia (Totvs + B3), empresa que
-            adquiriu a Agger.
-          </p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Fevereiro de 2026</h3>
-          <p class="my-2">
-            Em fevereiro de 2026, Inicio uma nova etapa na Dimensa atuando como desenvolvedor
-            referência dos projetos legados da Trindade, apoiando a evolução e reestruturação dos produtos dentro da BU
-            de
-            Seguros.
-          </p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Julho de 2026</h3>
-          <p class="my-2">
-            Concluí o MBA em Engenharia de Dados na <a href="https://www.fiap.com.br/" target="_blank"
-              rel="noopener">FIAP</a>, onde tive contato com arquitetura de dados, pipelines de dados e soluções
-            analíticas, além de inteligência artificial, modelos open source e ferramentas como LangChain, Ollama e
-            LM Studio. Com isso, adquiri uma boa base para aprofundar meus estudos a partir de agora.
-          </p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Outubro de 2026</h3>
-          <p class="my-2">Encerrei meu ciclo na Dimensa durante a transição com a Evertec, concluindo minha
-            trajetória na empresa após participar das integrações desde a venda da Trindade.</p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Mais sobre mim</h3>
-          <p class="my-2">
-            Ao longo desse período, realizei trabalhos freelancers (sempre no universo .NET) e também atuei em
-            alguns projetos, contribuindo com a manutenção de sistemas existentes e em uma startup com banco MySQL, APIs
-            e um novo projeto em Blazor WebAssembly. Fiz migrações de ambientes da AWS para o Google Cloud, além de ter
-            experiência com a administração de bancos de dados e rotinas de manutenção tanto no SQL Server quanto no
-            MySQL.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Seção Hobbies -->
-  <section id="hobbies" class="fade-in scroll-mt-24 bg-gray-100 py-12">
-    <div class="container mx-auto px-4">
-      <h2 class="text-2xl font-semibold mb-6">Meus Hobbies</h2>
-      <div class="space-y-6">
-        <div>
-          <h3 class="text-xl font-bold">Estudar tecnologia</h3>
-          <p class="my-2">Estudar tecnologia é um velho hobby que continua presente na minha vida. Atualmente, sigo
-            aprofundando os assuntos de Engenharia de Dados que estudei no MBA que finalizei recentemente, além de
-            estudar inteligência artificial e Next.js.</p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Caminhar e aproveitar a natureza</h3>
-          <p class="my-2">Gosto de estar em contato com a natureza, frequentar parques, caminhar e fazer corridas leves.</p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Futebol e São Paulo FC</h3>
-          <p class="my-2">Sou apaixonado por futebol e torcedor do São Paulo FC. Gosto de ir ao estádio e tive a alegria de acompanhar a conquista da Copa do Brasil de 2023 de perto.</p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Natação</h3>
-          <p class="my-2">Em 2023, comecei o desafio de aprender a nadar. Além de uma atividade física, a conexão com a água é uma terapia para o dia a dia.</p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Dançar</h3>
-          <p class="my-2">Faço aulas de forró e sertanejo universitário em São Paulo. Dançar é uma forma de sair da rotina e cuidar de mim.</p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Estar com os amigos</h3>
-          <p class="my-2">Tenho poucas amizades, mas gosto de estar por perto e compartilhar bons momentos: sair, assistir a um filme, tomar um vinho, comer alguma coisa ou simplesmente conversar sobre a vida e dar risada.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Seção Contato -->
-  <section id="contato" class="fade-in scroll-mt-24 container mx-auto px-4 py-12">
-    <h2 class="text-2xl font-semibold mb-4">Contato</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-      <div class="p-6 border border-gray-200 rounded-lg">
-        <h3 class="text-xl font-bold mb-2">E-mails</h3>
-        <ul class="space-y-1">
-          <li>
-            <a href="mailto:paulo@inove.cloud" class="text-blue-600 hover:underline">paulo@inove.cloud</a>
-          </li>
-          <li>
-            <a href="mailto:paulofoliveira@outlook.com"
-              class="text-blue-600 hover:underline">paulofoliveira@outlook.com</a>
-          </li>
-        </ul>
-        <h3 class="text-xl font-bold mt-6 mb-2">Instagram</h3>
-        <p>
-          <a href="https://instagram.com/_paulofoliveira" target="_blank" rel="noopener"
-            class="text-blue-600 hover:underline">@_paulofoliveira</a>
-        </p>
-        <h3 class="text-xl font-bold mt-6 mb-2">Facebook</h3>
-        <p>
-          <a href="https://www.facebook.com/paulo.fernando.54" target="_blank" rel="noopener"
-            class="text-blue-600 hover:underline">paulo.fernando.54</a>
-        </p>
-      </div>
-      <div class="p-6 border border-gray-200 rounded-lg">
-        <h3 class="text-xl font-bold mb-2">LinkedIn</h3>
-        <p>
-          <a href="https://www.linkedin.com/in/paulo-fernando-oliveira/" target="_blank" rel="noopener"
-            class="text-blue-600 hover:underline">Paulo Fernando Oliveira Silva</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tailwind (CDN) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="i18n.js"></script>
-
+        <a class="text-link more journey-link" href="about-me.htm#trajetoria" data-en="See my full journey →">Ver
+          trajetória completa →</a>
+      </section>
+      <section class="personal" id="estudos" aria-labelledby="studies-title">
+        <h2 class="section-title" id="studies-title"><span class="number">02</span><span data-en="Learning">Estudos</span></h2>
+        <p data-en="I have studied technology since 2008, learning from courses, books, and people in the developer community. After completing an MBA in Data Engineering, I continue exploring data architecture, artificial intelligence, and software development.">Estudo tecnologia desde 2008 e aprendo com cursos, livros e referências da comunidade. Depois do MBA em Engenharia de Dados, sigo explorando arquitetura de dados, inteligência artificial e desenvolvimento de software.</p>
+        <a class="text-link study-link" href="about-me.htm#estudos" data-en="More about my studies →">Saiba mais sobre meus estudos →</a>
+      </section>
+      <section class="personal" id="pessoal" aria-labelledby="personal-title">
+        <h2 class="section-title" id="personal-title"><span class="number">03</span><span
+            data-en="A little beyond the code">Um pouco além do código</span></h2>
+        <p
+          data-en="I’m from São Paulo, a São Paulo FC supporter, and I enjoy walking, spending time in nature, swimming, and dancing. I also value time with friends and dream of starting a family.">
+          Sou paulista, torcedor do São Paulo FC e gosto de caminhar, estar em contato com a natureza, nadar e dançar.
+          Também valorizo os momentos com amigos e sonho em formar minha família.</p>
+        <a class="text-link journey-link hobbies-link" href="about-me.htm#hobbies" data-en="More about me →">Mais
+          sobre mim →</a>
+      </section>
+      <section class="contact" id="contato" aria-labelledby="contact-title">
+        <h2 class="section-title" id="contact-title"><span class="number">04</span><span
+            data-en="Contact">Contato</span></h2>
+        <p data-en="Let’s talk?">Vamos conversar?</p>
+        <a href="mailto:paulo@inove.cloud">paulo@inove.cloud</a><br>
+        <a href="mailto:paulofoliveira@outlook.com">paulofoliveira@outlook.com</a>
+        <div class="contact-links"><a href="https://github.com/paulofoliveira/">GitHub ↗</a><a href="https://linktr.ee/paulofoliveira">Linktree ↗</a><a href="https://www.linkedin.com/in/paulo-fernando-oliveira/">LinkedIn ↗</a><a
+            href="https://instagram.com/_paulofoliveira">Instagram ↗</a><a href="https://www.facebook.com/paulo.fernando.54">Facebook ↗</a></div>
+      </section>
+    </main>
+    <footer>Paulo Fernando</footer>
+  </div>
   <script>
-    const birthDate = new Date(1991, 8, 13);
-    const today = new Date();
-    let currentAge = today.getFullYear() - birthDate.getFullYear();
-    const birthdayThisYear = new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate());
-
-    if (today < birthdayThisYear) {
-      currentAge--;
+    if (new URLSearchParams(location.search).get('lang') === 'en') {
+      document.documentElement.lang = 'en';
+      document.title = 'Paulo Fernando — Software developer';
+      document.querySelector('meta[name="description"]').content = 'Paulo Fernando — software developer with experience in web applications, .NET, and data.';
+      document.querySelectorAll('[data-en]').forEach(element => { element.textContent = element.dataset.en; });
+      const toggle = document.querySelector('.language');
+      toggle.href = 'index.htm'; toggle.hreflang = 'pt-BR'; toggle.textContent = 'PT'; toggle.setAttribute('aria-label', 'Show this page in Portuguese');
+      document.querySelector('.portrait').alt = 'Photo of Paulo Fernando';
+      document.querySelector('.study-link').href = 'about-me.htm?lang=en#estudos';
+      document.querySelectorAll('.journey-link').forEach(link => { link.href = 'about-me.htm?lang=en' + (link.classList.contains('hobbies-link') ? '#hobbies' : '#trajetoria'); });
     }
-
-    document.getElementById("current-age").textContent = currentAge;
-
-    const millisecondsPerDay = 1000 * 60 * 60 * 24;
-    const birthDateUtc = Date.UTC(birthDate.getFullYear(), birthDate.getMonth(), birthDate.getDate());
-    const todayUtc = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
-    const daysAlive = Math.floor((todayUtc - birthDateUtc) / millisecondsPerDay);
-
-    const consoleMessage = document.getElementById("console-message");
-    const dynamicMessage = `Debugging life for ${daysAlive.toLocaleString("en-US")} days.`;
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReducedMotion) {
-      consoleMessage.textContent = dynamicMessage;
-    } else {
-      consoleMessage.textContent = "";
-      consoleMessage.classList.add("is-typing");
-
-      let characterIndex = 0;
-
-      const typeNextCharacter = () => {
-        consoleMessage.textContent += dynamicMessage[characterIndex];
-        characterIndex++;
-
-        if (characterIndex < dynamicMessage.length) {
-          window.setTimeout(typeNextCharacter, 45);
-        }
-      };
-
-      window.setTimeout(typeNextCharacter, 350);
-    }
-
-    // animação de entrada
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('fade-in-active');
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-    // Scroll spy + destaque do link ativo
-    const sections = document.querySelectorAll("section[id]");
-    const navLinks = document.querySelectorAll(".nav-link");
-
-    // navegação via combo (mobile)
-    const mobileNav = document.getElementById("mobile-nav");
-    if (mobileNav) {
-      mobileNav.addEventListener("change", (e) => {
-        const val = e.target.value;
-        if (!val) return;
-        // navega para a seção
-        window.location.hash = val;
-        e.target.blur();
-      });
-    }
-
-    function syncMobileSelect(currentId) {
-      if (!mobileNav || !currentId) return;
-      const targetValue = `#${currentId}`;
-      if (mobileNav.value === targetValue) return;
-      const exists = Array.from(mobileNav.options).some(o => o.value === targetValue);
-      if (exists) mobileNav.value = targetValue;
-    }
-
-    // aplica estado inicial do combo baseado no hash da URL
-    if (location.hash) {
-      const initialId = location.hash.replace('#', '');
-      syncMobileSelect(initialId);
-    }
-
-    window.addEventListener("scroll", () => {
-      let current = "";
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop - 100;
-        if (pageYOffset >= sectionTop) {
-          current = section.getAttribute("id");
-        }
-      });
-
-      navLinks.forEach(link => {
-        link.classList.remove("active");
-        if (link.getAttribute("href") === `#${current}`) {
-          link.classList.add("active");
-        }
-      });
-
-      // mantém o select do mobile sincronizado
-      syncMobileSelect(current);
-    });
   </script>
 </body>
 
